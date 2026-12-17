@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MergeGauge • Three green branches</title>
+<style>
+*{box-sizing:border-box}input[type=checkbox]{width:auto}fieldset{border:0;padding:0;margin:14px 0;display:flex;gap:15px;flex-wrap:wrap}#decision{background:#102231;padding:16px;border-left:3px solid #87e7bf;border-radius:5px}#decision h2{margin:0}#decision p{margin:6px 0}button{margin:3px 0}body{background:#101923;color:#f3f5f7;margin:0 auto;max-width:920px;padding:5vw;font:16px/1.5 system-ui}header{display:flex;align-items:center;justify-content:space-between;font-weight:700}small,b,label,output{font:600 13px monospace;color:#87e7bf}h1{font-size:clamp(35px,6vw,62px);letter-spacing:-.05em;line-height:1.03;margin-bottom:18px}p{color:#bacad9}article{background:#192837;padding:22px;border-radius:17px;margin:24px 0}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}input{width:100%;accent-color:#87e7bf}output{display:block;font-size:23px;color:white}.row{display:grid;grid-template-columns: minmax(124px,1fr) 2fr 90px;align-items:center;gap:10px;margin:10px 0;font-size:14px}.track{height:10px;background:#334356;border-radius:5px;position:relative}.track:after{content:"";position:absolute;left:66.6667%;top:-4px;height:18px;border-left:2px solid white}i{display:block;height:100%;background:#87e7bf;border-radius:5px}.bad i{background:#ff956e}.bad b,span{color:#ffac88}button{padding:9px 14px;background:#32455a;color:white;border:0;border-radius:8px;cursor:pointer}h2{font-size:20px}a{color:#87e7bf}@media(max-width:580px){article{padding:14px}.controls{gap:10px}.row{grid-template-columns:105px 1fr 75px;font-size:12px}.row b{font-size:11px}label,small{font-size:11px}output{font-size:17px}}
+</style>
+<header>◫ &nbsp; MergeGauge <small>V0.2 / RELEASE LAB</small></header>
+<h1>Can all three changes ship?</h1>
+<p>A 10.300 mm bore and 10.000 mm pin start with 300 µm clearance. Three agents reduce the bore, enlarge the pin and coat it. Every combination must leave at least 200 µm. Move the sliders to see where a failure first appears.</p>
+<article><div class="controls">
+<label>Bore reduction<output></output><input type=range min=0 max=120 step=5 value=40></label>
+<label>Pin increase<output></output><input type=range min=0 max=120 step=5 value=40></label>
+<label>Film per side<output></output><input type=range min=0 max=60 step=5 value=20></label>
+</div><fieldset><legend>Required changes</legend><label><input type=checkbox checked>Bore</label><label><input type=checkbox checked>Pin</label><label><input type=checkbox>Film</label></fieldset>
+<div id=decision aria-live=polite></div>
+<button id=reset>Reset</button> <button id=fix>Try a thinner coating</button>
+<h2 id=title aria-live=polite></h2><div id=chart></div>
+<p>White marker = minimum clearance. Coating adds twice its thickness to pin diameter.</p>
+</article>
+<p>This simulation runs the clearance equation locally. The accompanying Python tool tests actual Git commits with your test command. Its reports distinguish clean merges, test failures and timeouts.</p>
+<script>
+const sliders=[...document.querySelectorAll('input[type=range]')],labels=['Baseline','Bore','Pin','Bore + Pin','Film','Bore + Film','Pin + Film','All three'];
+const pins=[...document.querySelectorAll('input[type=checkbox]')];
+function update(){
+ const [a,b,c]=sliders.map(x=>+x.value);
+ sliders.forEach(x=>x.previousElementSibling.textContent=x.value+' µm');
+ const gaps=labels.map((_,i)=>300-(i&1?a:0)-(i&2?b:0)-(i&4?2*c:0));
+ const need=pins.reduce((m,x,i)=>x.checked?m|(1<<i):m,0);
+ const count=n=>n.toString(2).split('1').length-1;
+ const options=gaps.map((gap,i)=>i).filter(i=>(i&need)===need&&gaps[i]>=200);
+ const best=Math.max(...options.map(count));
+ const plans=options.filter(i=>count(i)===best);
+ const limit=(100-a-b)/2;
+ const msg=plans.map(i=>i===7?'All three fit':('Defer '+labels[7-i]+' → '+gaps[i]+' µm')).join('<br>')||'No passing set keeps every required change';
+ document.querySelector('#decision').innerHTML='<h2>'+msg+'</h2><p>Full assembly · '+gaps[7]+' µm ('+(gaps[7]-200)+' µm margin)</p><p>'+(limit<0?'Changing the coating alone cannot restore clearance.':'Maximum film with both dimensional changes: '+limit+' µm per side.')+'</p>';
+ document.querySelector('#fix').disabled=limit<0||c===0;
+ const bad=gaps.map((n,i)=>n<200&&gaps.every((m,j)=>j===i||(i&j)!==j||m>=200)?labels[i]:null).filter(Boolean);
+ document.querySelector('#title').textContent=bad.length?'Minimal failing sets · '+bad.join(' / '):'All combinations pass';
+ document.querySelector('#chart').innerHTML=[0,1,2,4,3,5,6,7].map(i=>'<div class="row '+(gaps[i]<200?'bad':'')+'">'+labels[i]+'<div class=track><i style="width:'+Math.max(0,gaps[i]/3)+'%"></i></div><b>'+gaps[i]+' µm '+(gaps[i]<200?'✕':'✓')+'</b></div>').join('')
+}
+[...sliders,...pins].forEach(x=>x.oninput=update);
+document.querySelector('#reset').onclick=()=>{pins.forEach(x=>x.checked=x.defaultChecked);sliders.forEach(x=>x.value=x.defaultValue);update()};
+document.querySelector('#fix').onclick=()=>{sliders[2].value=Math.max(0,Math.min(+sliders[2].value-5,Math.floor((90-sliders[0].value-sliders[1].value)/10)*5));update()};update()
+</script></html>

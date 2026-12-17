@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+    <title>MergeGauge • Decision report</title><style>
+    body{background:#0e1922;color:#edf5ff;font:16px/1.5 system-ui;margin:auto;max-width:900px;padding:5vw;overflow-wrap:anywhere}
+    header,small,b{font:600 13px monospace;color:#ffb28b}header,small,.clean,.pass{color:#8ae6bf}
+    h1{letter-spacing:-.04em;font-size:clamp(30px,5vw,50px);margin:15px 0}h2{font-size:20px;margin-top:28px}
+    .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+    article,details{padding:16px;background:#192c3c;border-radius:12px}details{margin:7px 0}article{border-top:3px solid #8ae6bf}
+    section{border-left:2px solid #8ae6bf;padding-left:14px;margin:16px 0;font-size:14px}
+    summary{cursor:pointer}pre{white-space:pre-wrap;color:#bed3e6}b{display:inline-block;min-width:78px}p{color:#bfd0db}
+    </style><header>MERGEGAUGE / 0.2 / TEST</header><h1>Full set passed</h1>
+    <p>Base main · 8 snapshots · 7 merge attempts · 16 test runs<br>
+    0 minimal failures · 0 inconclusive or blocked · Required branches none</p>
+    <h2>Largest observed passing sets</h2>
+    <div class=grid><article><small>OPTION 1</small><h3>bore + pin + film-5</h3>
+    <div>Defer <b>nothing</b></div></article></div>
+    <p>Only committed changes in the listed order were considered. An excluded branch’s code may also be present in another branch.</p>
+    <h2>Evidence by combination</h2><p>Every proper subset of a minimal failure succeeded. Changed paths identify differences, not necessarily causes.</p><details ><summary><b class="pass">PASS</b> Baseline </summary>
+    <pre>Run 1 · pass  Diametral gap 300 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 300 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> bore </summary>
+    <pre>Run 1 · pass  Diametral gap 260 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 260 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> pin </summary>
+    <pre>Run 1 · pass  Diametral gap 260 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 260 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> film-5 </summary>
+    <pre>Run 1 · pass  Diametral gap 290 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 290 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> bore + pin </summary>
+    <pre>Run 1 · pass  Diametral gap 220 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 220 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> bore + film-5 </summary>
+    <pre>Run 1 · pass  Diametral gap 250 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 250 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> pin + film-5 </summary>
+    <pre>Run 1 · pass  Diametral gap 250 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 250 um. Required minimum 200 um.</pre></details><details ><summary><b class="pass">PASS</b> bore + pin + film-5 </summary>
+    <pre>Run 1 · pass  Diametral gap 210 um. Required minimum 200 um.
+Run 2 · pass  Diametral gap 210 um. Required minimum 200 um.</pre></details>
+    <details><summary>Exact Git revisions</summary><pre>{
+  &quot;main&quot;: &quot;a2ceeee31998a67d465f94812adc680703932d6f&quot;,
+  &quot;bore&quot;: &quot;7f47ba48a51cc891152fc61845714effef8dd234&quot;,
+  &quot;pin&quot;: &quot;81116db8b8c5b1593f4095d5fc9b38b70f99ff6e&quot;,
+  &quot;film-5&quot;: &quot;74121290b48e40405d22b50351dbb4f06fd5ccb0&quot;
+}</pre></details></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+    <title>MergeGauge • Decision report</title><style>
+    body{background:#0e1922;color:#edf5ff;font:16px/1.5 system-ui;margin:auto;max-width:900px;padding:5vw;overflow-wrap:anywhere}
+    header,small,b{font:600 13px monospace;color:#ffb28b}header,small,.clean,.pass{color:#8ae6bf}
+    h1{letter-spacing:-.04em;font-size:clamp(30px,5vw,50px);margin:15px 0}h2{font-size:20px;margin-top:28px}
+    .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+    article,details{padding:16px;background:#192c3c;border-radius:12px}details{margin:7px 0}article{border-top:3px solid #8ae6bf}
+    section{border-left:2px solid #8ae6bf;padding-left:14px;margin:16px 0;font-size:14px}
+    summary{cursor:pointer}pre{white-space:pre-wrap;color:#bed3e6}b{display:inline-block;min-width:78px}p{color:#bfd0db}
+    </style><header>MERGEGAUGE / 0.2 / TEST</header><h1>Hold back 1 of 3 branches</h1>
+    <p>Base gauge-base · 8 snapshots · 7 merge attempts · 8 test runs<br>
+    1 minimal failures · 0 inconclusive or blocked · Required branches none</p>
+    <h2>Largest observed passing sets</h2>
+    <div class=grid><article><small>OPTION 1</small><h3>preview + queue</h3>
+    <div>Defer <b>retry</b></div></article><article><small>OPTION 2</small><h3>preview + retry</h3>
+    <div>Defer <b>queue</b></div></article><article><small>OPTION 3</small><h3>queue + retry</h3>
+    <div>Defer <b>preview</b></div></article></div>
+    <p>Only committed changes in the listed order were considered. An excluded branch’s code may also be present in another branch.</p>
+    <h2>Evidence by combination</h2><p>Every proper subset of a minimal failure succeeded. Changed paths identify differences, not necessarily causes.</p><details open><summary><b class="fail">FAIL</b> preview + queue + retry  · minimal failure</summary>
+    <pre>Run 1 · fail  Synthetic latency budget 24000 ms vs 22000 ms limit</pre><section><strong>Without preview · PASS</strong>
+        <pre>Run 1 · pass  Synthetic latency budget 21000 ms vs 22000 ms limit</pre>Changed paths (1, first 20)
+        <pre>src/shared/git/commands/git-command-timeout.ts</pre></section><section><strong>Without queue · PASS</strong>
+        <pre>Run 1 · pass  Synthetic latency budget 21000 ms vs 22000 ms limit</pre>Changed paths (1, first 20)
+        <pre>queue</pre></section><section><strong>Without retry · PASS</strong>
+        <pre>Run 1 · pass  Synthetic latency budget 21000 ms vs 22000 ms limit</pre>Changed paths (1, first 20)
+        <pre>retry</pre></section></details><details ><summary><b class="pass">PASS</b> Baseline </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 15000 ms vs 22000 ms limit</pre></details><details ><summary><b class="pass">PASS</b> preview </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 18000 ms vs 22000 ms limit</pre></details><details ><summary><b class="pass">PASS</b> queue </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 18000 ms vs 22000 ms limit</pre></details><details ><summary><b class="pass">PASS</b> retry </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 18000 ms vs 22000 ms limit</pre></details><details ><summary><b class="pass">PASS</b> preview + queue </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 21000 ms vs 22000 ms limit</pre></details><details ><summary><b class="pass">PASS</b> preview + retry </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 21000 ms vs 22000 ms limit</pre></details><details ><summary><b class="pass">PASS</b> queue + retry </summary>
+    <pre>Run 1 · pass  Synthetic latency budget 21000 ms vs 22000 ms limit</pre></details>
+    <details><summary>Exact Git revisions</summary><pre>{
+  &quot;gauge-base&quot;: &quot;c59ca708e5d197d88d14b23cde1c2b007a283994&quot;,
+  &quot;preview&quot;: &quot;b82cc442b1ff4013422ec06ed793dd5ba6eaf189&quot;,
+  &quot;queue&quot;: &quot;e320ee0fcb677f1804e87a666bee922331c8072e&quot;,
+  &quot;retry&quot;: &quot;684751eb848574657f4c869f8ce3b191b062f380&quot;
+}</pre></details></html>
