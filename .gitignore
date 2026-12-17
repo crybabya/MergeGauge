@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+mergegauge-report/
+demo-output/
+orca-output/
